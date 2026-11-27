@@ -6,6 +6,8 @@ dist/
 *.tsbuildinfo
 .DS_Store
 .qa/
+/.startup/
+/.npm-next/
 .restart
 data/*
 !data/.gitkeep
