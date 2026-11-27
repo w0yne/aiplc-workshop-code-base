@@ -39,7 +39,8 @@ for p in sorted(Path(".").iterdir()):
     files = sorted(p.rglob("*")) if p.name in {"src","public"} else [p]
     for f in files:
         if f.is_file() and not f.name.startswith("."):
-            h.update(str(f).encode() + b"\0" + hashlib.sha256(f.read_bytes()).digest())
+            h.update(str(f).encode() + b"\0" + str(f.stat().st_mtime_ns).encode()
+                     + b"\0" + hashlib.sha256(f.read_bytes()).digest())
 print(h.hexdigest())
 PY
 )"
