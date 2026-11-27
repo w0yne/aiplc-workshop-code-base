@@ -79,8 +79,9 @@ class AppContract(unittest.TestCase):
     def test_chat_and_memory_lifecycle(self):
         self.assertEqual(self.req("POST", "/api/demo/reset")[0], 200)
         seed = self.req("GET", "/api/messages")[1]
-        _, pair = self.req("POST", "/app/api/messages", {"text": "我偏好短练习"})
-        self.assertEqual(pair["user"]["text"], "我偏好短练习")
+        self.assertEqual(seed[0]["text"], "这是一条示例消息。")
+        _, pair = self.req("POST", "/app/api/messages", {"text": "用户偏好 B"})
+        self.assertEqual(pair["user"]["text"], "用户偏好 B")
         self.assertEqual(pair["assistant"]["role"], "assistant")
         self.assertTrue(pair["assistant"]["text"])
         mid = pair["user"]["id"]
@@ -89,7 +90,7 @@ class AppContract(unittest.TestCase):
         self.assertEqual(self.req("DELETE", f"/api/messages/{mid}")[0], 204)
         self.assertEqual(self.req("GET", f"/api/messages/{mid}")[0], 404)
         self.assertEqual(self.req("POST", "/api/messages", {"text": "  "})[0], 422)
-        self.assertTrue(any("短练习" in r["text"] and r["source"] == "对话" for r in self.req("GET", "/api/memory")[1]))
+        self.assertTrue(any(r["text"] == "用户偏好 B" and r["source"] == "对话" for r in self.req("GET", "/api/memory")[1]))
         _, item = self.req("POST", "/api/memory", {"text": "虚构记录", "source": "手动"})
         path = f"/api/memory/{item['id']}"
         self.assertTrue(item["created_at"])

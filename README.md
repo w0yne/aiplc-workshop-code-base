@@ -1,6 +1,6 @@
-# 拾页 · AI-PLC 原型脚手架
+# 示例工作台 · AI-PLC 原型脚手架
 
-打开 `/app/` 可查看学习概览、与模拟助手对话、编辑它记住的内容，或检查首版验收点。界面是 React 单页应用；对话、脚本回复和记忆存入本机 SQLite。仅使用虚构数据，不接入真实模型。每个实例是一个共享演示工作区，没有按学员隔离数据。
+打开 `/app/` 可查看概览、与模拟助手对话、编辑它记住的内容，或查看验收清单。页面与数据都是中性占位，供参与者按自己的需求文档替换。界面是 React 单页应用；对话、脚本回复和记忆存入本机 SQLite。仅使用虚构数据，不接真实模型。每个实例是共享演示工作区，不按用户隔离数据。
 
 ## 本机运行
 
@@ -35,7 +35,7 @@ systemctl restart aiplc-app
 | `data/app.db` | 首次启动生成，不加入版本库 |
 | `tests/test_app.py` | 使用独立临时库的 HTTP 集成测试 |
 
-`GET /api/health` 检查服务和数据库。`/api/messages`、`/api/memory` 支持列表 GET、新建 POST；`/{id}` 支持 GET、PATCH 和 DELETE。新建消息传 `{"text":"我偏好短练习"}`，同一事务记录学员消息、助手回复及来源为「对话」的记忆。手动记忆可传 `{"text":"偏好短练习","source":"手动"}`。修改或删除记忆不会改写原始对话。`POST /api/demo/reset` 使用 `Content-Type: application/json` 和空对象 `{}` 恢复初始数据；界面入口在顶部重置按钮，需确认。不要用重置处理启动问题。
+`GET /api/health` 检查服务和数据库。`/api/messages`、`/api/memory` 支持列表 GET、新建 POST；`/{id}` 支持 GET、PATCH 和 DELETE。新建消息传 `{"text":"这是一条示例消息"}`，同一事务记录用户消息、助手回复及来源为「对话」的记忆。手动记忆可传 `{"text":"示例记忆：用户偏好 A","source":"手动"}`。修改或删除记忆不会改写原始对话。升级不替换已有记录；如需丢弃当前消息和记忆并恢复本版示例，在顶部确认重置（`POST /api/demo/reset`，JSON 空对象 `{}`）。不要用重置处理启动问题。
 
 ## 验证
 
@@ -49,4 +49,4 @@ cd ..
 curl -H 'X-Forwarded-Prefix: /app' http://127.0.0.1:3000/api/health
 ```
 
-最后一条命令需要服务正在运行。前端依赖由 `package-lock.json` 锁定；后端完整版本在 `backend/requirements.txt`。shadcn/ui 组件取自官方 `new-york-v4` 注册表，保留 MIT 许可；学习插画和标志均随包提供。新增场景请先读 `AGENTS.md`。
+最后一条命令需要服务正在运行。前端依赖由 `package-lock.json` 锁定；后端完整版本在 `backend/requirements.txt`。shadcn/ui 组件取自官方 `new-york-v4` 注册表，保留 MIT 许可；图形和标志均随包提供。新增场景请先读 `AGENTS.md`。

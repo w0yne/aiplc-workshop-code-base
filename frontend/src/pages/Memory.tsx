@@ -29,13 +29,13 @@ export function Memory() {
       await reload(); toast.success(editor.kind==="delete"?"记忆已删除":"记忆已保存");setEditor(null)
     } catch { toast.error("操作失败，请重试") } finally { setBusy(false) }
   }
-  return <><Heading title="它记了什么" sub="学习偏好、目标与每次回访的记录" action={<Button onClick={()=>open({kind:"add"})}><Plus/>添加记忆</Button>}/>
+  return <><Heading title="它记了什么" action={<Button onClick={()=>open({kind:"add"})}><Plus/>添加记忆</Button>}/>
     <section className="surface"><div className="section-title"><h2><Bookmark/>记忆列表 <span className="count">{memory.length}</span></h2>
     <label className="search"><Search size={15}/><Input aria-label="搜索记忆" placeholder="搜索内容或来源" value={query} onChange={e=>setQuery(e.target.value)}/></label></div>
     {shown.length ? shown.map(m=><article className="memory-row" key={m.id}><span className={`tile ${m.source==="对话"?"jade":"mauve"}`}><Bookmark/></span><div className="mem-main"><strong>{m.text}</strong><div><Badge variant="secondary">{m.source}</Badge><time>{stamp(m.created_at)}</time></div></div>
       <div className="row-actions"><IconButton icon={Pencil} label="编辑记忆" onClick={()=>open({kind:"edit",item:m})}/><IconButton icon={Trash2} label="删除记忆" onClick={()=>open({kind:"delete",item:m})}/></div>
     </article>):<Empty>{query?"未找到匹配的记忆。":"暂无记忆，可以添加一条或开始对话。"}</Empty>}</section>
-    <Dialog open={!!editor} onOpenChange={v=>{if(!v&&!busy)setEditor(null)}}><DialogContent><DialogHeader><DialogTitle>{editor?.kind==="delete"?"删除这条记忆？":editor?.kind==="edit"?"编辑记忆":"添加记忆"}</DialogTitle><DialogDescription>{editor?.kind==="delete"?"删除后无法恢复，原始对话不会改变。":"仅填写虚构的学习信息。"}</DialogDescription></DialogHeader>
+    <Dialog open={!!editor} onOpenChange={v=>{if(!v&&!busy)setEditor(null)}}><DialogContent><DialogHeader><DialogTitle>{editor?.kind==="delete"?"删除这条记忆？":editor?.kind==="edit"?"编辑记忆":"添加记忆"}</DialogTitle><DialogDescription>{editor?.kind==="delete"?"删除后无法恢复，原始对话不会改变。":"仅填写虚构的示例内容。"}</DialogDescription></DialogHeader>
     {editor?.kind==="delete"?<p className="confirm-text">{editor.item.text}</p>:<Textarea aria-label="记忆内容" value={text} maxLength={2000} onChange={e=>setText(e.target.value)}/>}
     <DialogFooter><Button variant="outline" disabled={busy} onClick={()=>setEditor(null)}>取消</Button><Button variant={editor?.kind==="delete"?"destructive":"default"} disabled={busy||(editor?.kind!=="delete"&&!text.trim())} onClick={submit}>{editor?.kind==="delete"?"确认删除":"保存记忆"}</Button></DialogFooter></DialogContent></Dialog></>
 }
