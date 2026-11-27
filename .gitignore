@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+.qa/
+.restart
+data/*
+!data/.gitkeep
